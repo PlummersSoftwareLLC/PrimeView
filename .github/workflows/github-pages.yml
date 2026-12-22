@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: 10.0.x
 
     - name: Install wasm-tools for AOT compilation
-      run: dotnet workload install wasm-tools
+      run: dotnet workload install wasm-tools-net10
 
     - name: Publish Frontend project
       run: dotnet publish src/Frontend/Frontend.csproj -c Release -o release --nologo
